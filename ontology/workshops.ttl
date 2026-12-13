@@ -1,0 +1,81 @@
+@prefix : <http://example.org/workshop#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/workshop> a owl:Ontology ; rdfs:label "Smart Workshop Recommender"^^xsd:string .
+
+:Workshop a owl:Class .
+:AIWorkshop a owl:Class ; rdfs:subClassOf :Workshop .
+:ComputerVisionWorkshop a owl:Class ; rdfs:subClassOf :AIWorkshop .
+:NLPWorkshop a owl:Class ; rdfs:subClassOf :AIWorkshop .
+
+:TransformersTransform a owl:NamedIndividual , :NLPWorkshop ;
+    :hasLevel :Advanced ;
+    :hasDurationHours 12 ;
+    :hasSeats 18 ;
+    :hasTopic "Transformers in Action"^^xsd:string .
+
+:WebWorkshop a owl:Class ; rdfs:subClassOf :Workshop .
+:Level a owl:Class .
+
+[] a owl:AllDisjointClasses ; owl:members ( :AIWorkshop :WebWorkshop ) .
+
+:hasLevel a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :Workshop ; rdfs:range :Level .
+
+:hasDurationHours a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Workshop ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of hours the workshop lasts."^^xsd:string .
+
+:hasSeats a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Workshop ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Maximum number of seats available for the workshop."^^xsd:string .
+
+:hasTopic a owl:DatatypeProperty ;
+    rdfs:domain :Workshop ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Topic or title of the workshop."^^xsd:string .
+
+:BeginnerAIWorkshop a owl:Class ;
+    rdfs:comment "An AI workshop whose level is Beginner (recommended for newcomers)."^^xsd:string ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :AIWorkshop
+        [ a owl:Restriction ; owl:onProperty :hasLevel ; owl:hasValue :Beginner ] ) ] .
+
+:ObjectRecognition a owl:NamedIndividual , :ComputerVisionWorkshop ;
+    :hasLevel :Advanced ;
+    :hasDurationHours 12 ;
+    :hasSeats 20 ;
+    :hasTopic "Object Recognition"^^xsd:string .
+
+:Advanced a owl:NamedIndividual , :Level .
+:Beginner a owl:NamedIndividual , :Level .
+[] a owl:AllDifferent ; owl:distinctMembers ( :Beginner :Advanced ) .
+
+:FaceDetection a owl:NamedIndividual , :ComputerVisionWorkshop ;
+    :hasLevel :Beginner ;
+    :hasDurationHours 8 ;
+    :hasSeats 25 ;
+    :hasTopic "Face Detection"^^xsd:string .
+
+:ChatbotBasics a owl:NamedIndividual , :NLPWorkshop ; :hasLevel :Beginner .
+:DeepVision a owl:NamedIndividual , :ComputerVisionWorkshop ;
+    :hasLevel :Advanced ;
+    :hasDurationHours 16 ;
+    :hasSeats 15 ;
+    :hasTopic "Deep Vision"^^xsd:string .
+
+:HTMLBasics a owl:NamedIndividual , :WebWorkshop ;
+    :hasLevel :Beginner ;
+    :hasDurationHours 3 ;
+    :hasSeats 20 ;
+    :hasTopic "HTML Basics"^^xsd:string .
+
+:ReactSPA a owl:NamedIndividual , :WebWorkshop ;
+    :hasLevel :Advanced ;
+    :hasDurationHours 10 ;
+    :hasSeats 22 ;
+    :hasTopic "React Single Page Apps"^^xsd:string .
+
